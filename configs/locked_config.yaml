@@ -49,87 +49,104 @@ seeds:
   experiment: [42, 43, 44]
 
 
-# ============================================================
-# PINN ARCHITECTURE AND TRAINING CONFIGURATION
-# ============================================================
+# # ============================================================
+# # PINN ARCHITECTURE AND TRAINING CONFIGURATION
+# # ============================================================
+# pinn:
+#   # ----------------------------------------------------------
+#   # Network architecture
+#   # ----------------------------------------------------------
+
+#   # Number of hidden layers, excluding input and output layers.
+#   # Together with hidden_units, this determines network capacity.
+#   hidden_layers: 4
+
+#   # Number of neurons in each hidden layer.
+#   hidden_units: 64
+
+
+#   # ----------------------------------------------------------
+#   # Training configuration
+#   # ----------------------------------------------------------
+
+#   # Maximum number of optimisation epochs.
+#   # This represents the training budget, not necessarily the
+#   # number of epochs completed if early stopping is implemented.
+#   epochs: 10000
+
+#   # Number of collocation points used to evaluate the governing
+#   # differential equations during physics-informed training.
+#   # These points enforce physical consistency independently
+#   # of the observation locations.
+#   n_collocation: 2000
+
+#   # Initial learning rate for the optimiser.
+#   # Controls the magnitude of parameter updates during training.
+#   lr: 0.001
+
+#   # Multiplicative learning-rate decay factor.
+#   # A value below 1 reduces the learning rate at each decay step.
+#   lr_decay_rate: 0.9
+
+#   # Number of optimisation steps between learning-rate updates.
+#   # The scheduler behaviour depends on the selected implementation.
+#   lr_decay_steps: 2000
+
+
+#   # ----------------------------------------------------------
+#   # Fixed loss-weighting configuration
+#   # ----------------------------------------------------------
+
+#   # Weight assigned to the observation/data-fitting loss.
+#   # Kept constant throughout training in the fixed-weight baseline.
+#   lambda_data_fixed: 1.0
+
+#   # Weight assigned to the physics-residual loss.
+#   # Together with lambda_data_fixed, establishes the relative
+#   # contribution of data and physics objectives.
+#   lambda_phys_fixed: 1.0
+
+
+#   # ----------------------------------------------------------
+#   # ReLoBRaLo configuration
+#   # ----------------------------------------------------------
+
+#   # Exponential weighting factor controlling the influence
+#   # of previous loss information in the adaptive weighting process.
+#   relobralo_alpha: 0.999
+
+#   # Temperature parameter controlling the sharpness of the
+#   # relative-loss-based weighting distribution.
+#   # Its precise effect depends on the ReLoBRaLo formulation.
+#   relobralo_T: 1.0
+
+#   # Probability parameter controlling the stochastic lookback
+#   # mechanism in ReLoBRaLo.
+#   relobralo_rho: 0.9999
+
+
+#   # ----------------------------------------------------------
+#   # Robust observation-loss configuration
+#   # ----------------------------------------------------------
+
+#   # Transition threshold for the Huber loss.
+#   # Residuals below delta follow the quadratic region, while
+#   # larger residuals follow the linear region.
+#   huber_delta: 0.25
+
+# New after pilot
+
 pinn:
-  # ----------------------------------------------------------
-  # Network architecture
-  # ----------------------------------------------------------
-
-  # Number of hidden layers, excluding input and output layers.
-  # Together with hidden_units, this determines network capacity.
   hidden_layers: 4
-
-  # Number of neurons in each hidden layer.
   hidden_units: 64
-
-
-  # ----------------------------------------------------------
-  # Training configuration
-  # ----------------------------------------------------------
-
-  # Maximum number of optimisation epochs.
-  # This represents the training budget, not necessarily the
-  # number of epochs completed if early stopping is implemented.
   epochs: 10000
-
-  # Number of collocation points used to evaluate the governing
-  # differential equations during physics-informed training.
-  # These points enforce physical consistency independently
-  # of the observation locations.
   n_collocation: 2000
-
-  # Initial learning rate for the optimiser.
-  # Controls the magnitude of parameter updates during training.
   lr: 0.001
-
-  # Multiplicative learning-rate decay factor.
-  # A value below 1 reduces the learning rate at each decay step.
   lr_decay_rate: 0.9
-
-  # Number of optimisation steps between learning-rate updates.
-  # The scheduler behaviour depends on the selected implementation.
   lr_decay_steps: 2000
-
-
-  # ----------------------------------------------------------
-  # Fixed loss-weighting configuration
-  # ----------------------------------------------------------
-
-  # Weight assigned to the observation/data-fitting loss.
-  # Kept constant throughout training in the fixed-weight baseline.
   lambda_data_fixed: 1.0
-
-  # Weight assigned to the physics-residual loss.
-  # Together with lambda_data_fixed, establishes the relative
-  # contribution of data and physics objectives.
   lambda_phys_fixed: 1.0
-
-
-  # ----------------------------------------------------------
-  # ReLoBRaLo configuration
-  # ----------------------------------------------------------
-
-  # Exponential weighting factor controlling the influence
-  # of previous loss information in the adaptive weighting process.
   relobralo_alpha: 0.999
-
-  # Temperature parameter controlling the sharpness of the
-  # relative-loss-based weighting distribution.
-  # Its precise effect depends on the ReLoBRaLo formulation.
   relobralo_T: 1.0
-
-  # Probability parameter controlling the stochastic lookback
-  # mechanism in ReLoBRaLo.
   relobralo_rho: 0.9999
-
-
-  # ----------------------------------------------------------
-  # Robust observation-loss configuration
-  # ----------------------------------------------------------
-
-  # Transition threshold for the Huber loss.
-  # Residuals below delta follow the quadratic region, while
-  # larger residuals follow the linear region.
-  huber_delta: 0.25
+  huber_delta: 0.1
