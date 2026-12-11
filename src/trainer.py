@@ -151,6 +151,8 @@ def train_single_run(
             loss_phys=np.array(hist_lphys, dtype=np.float32),
             lambda_data=np.array(hist_wdata, dtype=np.float32),
             lambda_phys=np.array(hist_wphys, dtype=np.float32),
+            u_pred=u_pred.astype(np.float32),
+            v_pred=v_pred.astype(np.float32),
         )
 
     return {
