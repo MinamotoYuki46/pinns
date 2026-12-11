@@ -1,7 +1,7 @@
 record_id,split,group,condition,sensor_label,seed,a_ref,n_obs
 pilot_clean_dual_lt12_s999,pilot,pilot,clean_dual,lt12,999,0.8676362142510186,800
-pilot_base_lt1_lt1_s999,pilot,pilot,base_lt1,lt1,999,0.6909879089046995,100
-pilot_spike_lt1_lt1_s999,pilot,pilot,spike_lt1,lt1,999,0.7274100293285297,100
+pilot_base_lt1_s999,pilot,pilot,base,lt1,999,0.6909879089046995,100
+pilot_spike_lt1_s999,pilot,pilot,spike,lt1,999,0.7274100293285297,100
 utama_miss75_snr20_lt1_s42,experiment,utama,miss75_snr20,lt1,42,0.7014410020871651,100
 utama_miss75_snr20_lt1_s43,experiment,utama,miss75_snr20,lt1,43,0.6585894035660982,100
 utama_miss75_snr20_lt1_s44,experiment,utama,miss75_snr20,lt1,44,0.6966446706871288,100

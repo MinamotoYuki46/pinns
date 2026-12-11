@@ -128,8 +128,8 @@ def main():
     pilot_seed = cfg["seeds"]["pilot"]
     pilot_specs = [
         ("pilot", "clean_dual", "lt12", [0, 1], 0.0, None, False, False),
-        ("pilot", "base_lt1", "lt1", [0], 0.75, 20.0, False, False),
-        ("pilot", "spike_lt1", "lt1", [0], 0.75, 20.0, True, False),
+        ("pilot", "base", "lt1", [0], 0.75, 20.0, False, False),
+        ("pilot", "spike", "lt1", [0], 0.75, 20.0, True, False),
     ]
     for grp, cname, slabel, sens, miss, snr, spk, blk in pilot_specs:
         sim = sim_cache[1.0]
